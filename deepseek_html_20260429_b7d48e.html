@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Рефлексия: Социальные ролики</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b2b5e 0%, #2a1b4d 100%);
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* главная карточка */
+        .glass-card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(120, 100, 220, 0.2);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* шапка сине-фиолетовая */
+        .hero {
+            background: linear-gradient(135deg, #1e2b6e, #3c2a6b, #5a3a8a);
+            padding: 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #b7a9f0;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: #e0d4ff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* фио плашка */
+        .fio-card {
+            background: #f0f2ff;
+            margin: 1.5rem 2rem 0.8rem 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            border-left: 6px solid #5f4bb6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .fio-card label {
+            font-weight: 700;
+            color: #1f2a5c;
+            background: #e5e9ff;
+            padding: 0.4rem 1rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+        }
+
+        .fio-card input {
+            flex: 3;
+            min-width: 200px;
+            padding: 0.7rem 1.2rem;
+            border: 1px solid #c5b9f0;
+            border-radius: 3rem;
+            font-size: 1rem;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+            color: #1f2a5c;
+            font-weight: 500;
+        }
+
+        .fio-card input:focus {
+            border-color: #4a3b8c;
+            box-shadow: 0 0 0 3px rgba(74, 59, 140, 0.2);
+        }
+
+        /* контент */
+        .content {
+            padding: 0.5rem 2rem 2rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2e2a72;
+            margin: 1.2rem 0 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #cdc2ff;
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+        }
+
+        /* вопросы рефлексии */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1rem 0 1rem 0;
+        }
+
+        .question-item {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2dcff;
+            transition: 0.1s;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1b1b3a;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-number {
+            background: #5f4bb6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+        }
+
+        /* шкала ответов */
+        .rating-scale {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f9f8ff;
+            padding: 0.4rem 0.6rem;
+            border-radius: 2rem;
+            min-width: 60px;
+            transition: all 0.1s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .rating-option.selected {
+            background: #e1d9ff;
+            border-color: #6a56c9;
+            box-shadow: 0 2px 8px rgba(84, 58, 183, 0.2);
+        }
+
+        .rating-option input {
+            display: none;
+        }
+
+        .rating-option label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #333;
+            text-align: center;
+        }
+
+        .rating-desc {
+            font-size: 0.65rem;
+            color: #46437c;
+            font-weight: 500;
+        }
+
+        /* живой индикатор */
+        .live-indicator {
+            background: linear-gradient(105deg, #eceaff 0%, #f5f3ff 100%);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #cbbcff;
+        }
+
+        .effect-text {
+            font-weight: 700;
+            color: #1e2768;
+        }
+
+        .effect-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: #2b2a6e;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 3rem;
+            letter-spacing: 1px;
+        }
+
+        /* открытый вопрос */
+        .open-question {
+            margin: 1.5rem 0 1rem;
+        }
+
+        .open-question textarea {
+            width: 100%;
+            border-radius: 1.5rem;
+            border: 1px solid #c5b3f0;
+            padding: 1rem;
+            font-size: 0.95rem;
+            background: white;
+            resize: vertical;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .open-question textarea:focus {
+            border-color: #5f4bb6;
+            box-shadow: 0 0 0 3px rgba(95, 75, 182, 0.2);
+        }
+
+        /* кнопки */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            font-weight: 700;
+            border-radius: 3rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #efe9ff;
+            color: #322b6e;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #4a3d9e, #6f55d4);
+            color: white;
+            box-shadow: 0 4px 12px rgba(76, 56, 163, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #3a2e85, #5a44bb);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e4deff;
+            border: 1px solid #b8a9f0;
+        }
+
+        .btn-secondary:hover {
+            background: #d5cbfc;
+        }
+
+        .toast-msg {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 2rem;
+            background: #4cabe8;
+            color: white;
+            transition: 0.2s;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #625b95;
+            border-top: 1px solid #e2dcff;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            .content {
+                padding: 0.5rem 1.2rem 1.5rem;
+            }
+            .fio-card {
+                margin: 1rem 1.2rem;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .rating-scale {
+                justify-content: center;
+            }
+            .rating-option {
+                min-width: 50px;
+            }
+            .effect-value {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="glass-card">
+    <div class="hero">
+        <h1>🎬 Рефлексия · Самооценка</h1>
+        <p>Социальные ролики: содержание, структура, виды</p>
+    </div>
+
+    <!-- Плашка ФИО -->
+    <div class="fio-card">
+        <label>🧑‍🎓 Фамилия и Имя</label>
+        <input type="text" id="fullnameInput" placeholder="Иванова Анастасия, Петров Дмитрий ..." autocomplete="off">
+        <span style="font-size:0.75rem; color:#4e3b9e;">*обязательно для обратной связи</span>
+    </div>
+
+    <div class="content">
+        <div class="section-title">
+            <span>📋</span> Оцените своё понимание темы
+            <span style="font-size:0.8rem; margin-left:auto;">1 — совсем нет &nbsp; → &nbsp; 5 — отлично</span>
+        </div>
+
+        <div class="questions-grid" id="questionsGrid">
+            <!-- динамические вопросы через JS -->
+        </div>
+
+        <!-- живой индикатор эффективности -->
+        <div class="live-indicator" id="liveIndicator">
+            <span class="effect-text">📊 Насколько занятие было для вас эффективным?</span>
+            <span class="effect-value" id="avgScoreDisplay">0.0</span>
+        </div>
+
+        <!-- открытый вопрос -->
+        <div class="open-question">
+            <div class="section-title" style="margin-top:0.2rem;">💡 Что нового вы узнали о социальных роликах?</div>
+            <textarea id="newKnowledge" rows="3" placeholder="Напишите, что вам запомнилось, удивило или показалось важным... Например: 'Я узнал, что у ролика есть чёткая структура и призыв к действию; понял разницу между видами социальных роликов'"></textarea>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-secondary" id="resetBtn">⟳ Сбросить оценки</button>
+            <button class="btn btn-primary" id="submitBtn">✓ Отправить рефлексию на почту</button>
+        </div>
+        <div id="toastMessage" style="text-align:center; min-height: 48px;"></div>
+    </div>
+    <footer>самооценка отправится преподавателю с пометкой «ФОРМАТ САМООЦЕНКА»</footer>
+</div>
+
+<script>
+    // Список вопросов на основе занятия (соответствует материалу)
+    const questions = [
+        "Я понимаю, что такое социальный ролик и его главное назначение (привлечь внимание к проблеме, изменить поведение).",
+        "Я могу назвать основные тематики социальных роликов (ЗОЖ, экология, взаимоотношения, справедливость, карьера, технологии, образование).",
+        "Я знаю и различаю виды социальных роликов (информационные, обучающие, пропагандистские/ценностные, развлекательно-воспитательные).",
+        "Я понимаю структуру социального ролика: экспозиция → завязка → развитие → кульминация → развязка → призыв к действию.",
+        "Я могу объяснить два главных требования к содержанию: актуальность и честность/уважение к зрителю.",
+        "Я считаю, что тема социальных роликов важна, и теперь смогу анализировать такие видео."
+    ];
+
+    // Хранилище оценок: ключ - индекс вопроса, значение - число (1-5)
+    let ratings = {};
+    for (let i = 0; i < questions.length; i++) ratings[i] = 0;
+
+    // Функция обновления средней оценки + перерисовка индикатора
+    function updateAverageAndIndicator() {
+        let sum = 0;
+        let count = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (ratings[i] >= 1 && ratings[i] <= 5) {
+                sum += ratings[i];
+                count++;
+            }
+        }
+        let avg = count === 0 ? 0 : sum / count;
+        let avgRounded = avg.toFixed(1);
+        document.getElementById('avgScoreDisplay').innerText = avgRounded;
+        const indicatorSpan = document.getElementById('avgScoreDisplay');
+        if (avg >= 4) {
+            indicatorSpan.style.background = "#2f6b47";
+        } else if (avg >= 2.5) {
+            indicatorSpan.style.background = "#5f4bb6";
+        } else {
+            indicatorSpan.style.background = "#a14b6e";
+        }
+        return avg;
+    }
+
+    // генерация HTML для каждого вопроса (интерактивные радио-кнопки)
+    function renderQuestions() {
+        const container = document.getElementById('questionsGrid');
+        container.innerHTML = '';
+        for (let i = 0; i < questions.length; i++) {
+            const qText = questions[i];
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-item';
+            qDiv.dataset.qid = i;
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'question-text';
+            textDiv.innerHTML = `<span class="badge-number">${i+1}</span> <span>${qText}</span>`;
+            qDiv.appendChild(textDiv);
+
+            const scaleDiv = document.createElement('div');
+            scaleDiv.className = 'rating-scale';
+            const ratingsDesc = ['1 - плохо', '2 - частично', '3 - средне', '4 - хорошо', '5 - отлично'];
+            for (let val = 1; val <= 5; val++) {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'rating-option';
+                if (ratings[i] === val) optionDiv.classList.add('selected');
+
+                const radioId = `q${i}_r${val}`;
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question_${i}`;
+                radio.value = val;
+                radio.id = radioId;
+                radio.style.display = 'none';
+                radio.addEventListener('change', (function(qIdx, rVal) {
+                    return function(e) {
+                        if (this.checked) {
+                            ratings[qIdx] = rVal;
+                            updateSelectedStyle(qIdx, rVal);
+                            updateAverageAndIndicator();
+                        }
+                    };
+                })(i, val));
+
+                const labelSpan = document.createElement('label');
+                labelSpan.htmlFor = radioId;
+                labelSpan.innerText = val;
+                const descSpan = document.createElement('span');
+                descSpan.className = 'rating-desc';
+                descSpan.innerText = ratingsDesc[val-1].split(' - ')[1] || '';
+
+                optionDiv.appendChild(radio);
+                optionDiv.appendChild(labelSpan);
+                optionDiv.appendChild(descSpan);
+                optionDiv.addEventListener('click', (function(radioElem) {
+                    return function() { radioElem.checked = true; radioElem.dispatchEvent(new Event('change')); };
+                })(radio));
+                scaleDiv.appendChild(optionDiv);
+            }
+            qDiv.appendChild(scaleDiv);
+            container.appendChild(qDiv);
+        }
+    }
+
+    function updateSelectedStyle(qIdx, selectedVal) {
+        const questionDiv = document.querySelector(`.question-item[data-qid="${qIdx}"]`);
+        if (!questionDiv) return;
+        const options = questionDiv.querySelectorAll('.rating-option');
+        options.forEach(opt => {
+            const radio = opt.querySelector('input');
+            if (radio && parseInt(radio.value) === selectedVal) {
+                opt.classList.add('selected');
+            } else {
+                opt.classList.remove('selected');
+            }
+        });
+    }
+
+    function resetAllRatings() {
+        for (let i = 0; i < questions.length; i++) {
+            ratings[i] = 0;
+            const radios = document.querySelectorAll(`input[name="question_${i}"]`);
+            radios.forEach(radio => { radio.checked = false; });
+            const questionDiv = document.querySelector(`.question-item[data-qid="${i}"]`);
+            if (questionDiv) {
+                const opts = questionDiv.querySelectorAll('.rating-option');
+                opts.forEach(opt => opt.classList.remove('selected'));
+            }
+        }
+        updateAverageAndIndicator();
+        showToast('🔄 Оценки сброшены. Можно пройти заново.', '#705bbf');
+    }
+
+    function showToast(message, bgColor = '#4cabe8') {
+        const toastDiv = document.getElementById('toastMessage');
+        toastDiv.innerHTML = `<div class="toast-msg" style="background:${bgColor};">${message}</div>`;
+        setTimeout(() => { if(toastDiv.firstChild) toastDiv.innerHTML = ''; }, 5000);
+    }
+
+    // Функция отправки данных на почту через FormSubmit (без перезагрузки)
+    async function sendToEmail(fio, ratingsMap, openAnswer, avgScore) {
+        // Формируем красивое текстовое представление оценок
+        let ratingsText = '';
+        for (let i = 0; i < questions.length; i++) {
+            const ratingValue = ratingsMap[i] === 0 ? '❌ не оценено' : `${ratingsMap[i]} / 5`;
+            ratingsText += `${i+1}. ${questions[i].substring(0, 80)}... → ${ratingValue}\n`;
+        }
+        
+        const messageBody = `
+👤 Учащийся: ${fio}
+📅 Дата: ${new Date().toLocaleString()}
+⭐ Средний балл самооценки: ${avgScore} / 5
+
+📊 ПОСТАВЛЕННЫЕ ОЦЕНКИ:
+${ratingsText}
+
+💬 ОТКРЫТЫЙ ОТВЕТ (Что нового узнал?):
+${openAnswer || "— не указано —"}
+
+--- 
+Отправлено через форму рефлексии "Социальные ролики"
+        `.trim();
+        
+        // Используем FormSubmit.co для отправки на почту (бесплатно, без регистрации)
+        const formSubmitUrl = 'https://formsubmit.co/api/krivosheya03@inbox.ru';
+        // Дополнительные параметры для красивой темы письма
+        const payload = new URLSearchParams();
+        payload.append('_subject', 'ФОРМАТ САМООЦЕНКА — Рефлексия по социальным роликам');
+        payload.append('_captcha', 'false');
+        payload.append('_template', 'table');
+        payload.append('_replyto', 'no-reply@reflection.local'); // можно не менять
+        payload.append('Имя учащегося', fio);
+        payload.append('Средний балл', avgScore);
+        payload.append('Подробные оценки и ответ', messageBody);
+        
+        try {
+            const response = await fetch(formSubmitUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: payload.toString()
+            });
+            if (response.ok) {
+                showToast(`✅ ${fio}, ваша рефлексия отправлена на почту krivosheya03@inbox.ru с пометкой "ФОРМАТ САМООЦЕНКА"`, '#2b627a');
+                return true;
+            } else {
+                throw new Error('Ошибка сервера');
+            }
+        } catch (error) {
+            console.error(error);
+            showToast('❌ Не удалось отправить. Проверьте интернет-соединение или попробуйте позже.', '#b54b6e');
+            return false;
+        }
+    }
+
+    // Основная функция при нажатии "Отправить"
+    async function submitReflection() {
+        const fullname = document.getElementById('fullnameInput').value.trim();
+        let anyRating = false;
+        for (let i = 0; i < questions.length; i++) {
+            if (ratings[i] >= 1 && ratings[i] <= 5) anyRating = true;
+        }
+        
+        if (!anyRating) {
+            showToast('⚠️ Пожалуйста, оцените хотя бы несколько вопросов, чтобы рефлексия была честной.', '#b54b6e');
+            return;
+        }
+        if (fullname === "") {
+            showToast('✏️ Напишите свои ФИО в плашке (для персональной обратной связи)', '#b54b6e');
+            return;
+        }
+        
+        const newInsight = document.getElementById('newKnowledge').value.trim();
+        // Вычисляем средний балл ещё раз
+        let sumVals = 0, cntVals = 0;
+        for(let i=0;i<questions.length;i++) {
+            if(ratings[i]>=1 && ratings[i]<=5){
+                sumVals+=ratings[i];
+                cntVals++;
+            }
+        }
+        const avgFinal = cntVals===0 ? 0 : (sumVals/cntVals).toFixed(1);
+        
+        // Отправляем на почту
+        await sendToEmail(fullname, ratings, newInsight, avgFinal);
+    }
+
+    // Инициализация и обработчики событий
+    function init() {
+        renderQuestions();
+        updateAverageAndIndicator();
+        document.getElementById('resetBtn').addEventListener('click', resetAllRatings);
+        document.getElementById('submitBtn').addEventListener('click', submitReflection);
+        
+        // Глобальный обработчик для радиокнопок (на случай динамического изменения)
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.type === 'radio' && e.target.name && e.target.name.startsWith('question_')) {
+                const idx = parseInt(e.target.name.split('_')[1]);
+                const val = parseInt(e.target.value);
+                if (!isNaN(idx) && !isNaN(val)) {
+                    ratings[idx] = val;
+                    updateSelectedStyle(idx, val);
+                    updateAverageAndIndicator();
+                }
+            }
+        });
+    }
+    
+    init();
+</script>
+</body>
+</html>
